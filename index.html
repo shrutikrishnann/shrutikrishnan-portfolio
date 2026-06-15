@@ -110,7 +110,19 @@
   .cat p{color:#A9B0E8;font-size:.98rem;max-width:42ch}
   @media(max-width:760px){.cat-grid{grid-template-columns:1fr}}
 
-  /* ---- CLIENTELE ---- */
+  /* ---- LOGO MARQUEE ---- */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--mist);overflow:hidden;padding:26px 0;position:relative}
+  .marquee::before,.marquee::after{content:'';position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
+  .marquee::before{left:0;background:linear-gradient(90deg,var(--mist),transparent)}
+  .marquee::after{right:0;background:linear-gradient(270deg,var(--mist),transparent)}
+  .marquee-track{display:flex;align-items:center;gap:56px;width:max-content;animation:scroll-x 42s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .m-logo{font-family:var(--display);font-weight:500;font-size:1.15rem;letter-spacing:-.01em;color:#8a93c4;white-space:nowrap;transition:color .2s}
+  .m-logo:hover{color:var(--blue)}
+  @keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(max-width:640px){.marquee-track{gap:38px}.m-logo{font-size:1rem}}
+
+  /* ---- CLIENTELE (grid, kept for reference) ---- */
   .clients .eyebrow{text-align:center}
   .logo-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:36px}
   .logo{background:#fff;aspect-ratio:5/3;display:flex;align-items:center;justify-content:center;padding:18px;transition:.2s}
@@ -163,6 +175,37 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 8 17 17 8 17"/></svg>
   </div>
 </header>
+
+<!-- LOGO MARQUEE -->
+<div class="marquee" aria-label="Brands I've worked with">
+  <div class="marquee-track">
+    <span class="m-logo">LinkedIn</span>
+    <span class="m-logo">Goldman Sachs</span>
+    <span class="m-logo">Amazon Pay</span>
+    <span class="m-logo">HDFC Sky</span>
+    <span class="m-logo">Godrej Properties</span>
+    <span class="m-logo">Rothschild &amp; Co</span>
+    <span class="m-logo">Standard Chartered</span>
+    <span class="m-logo">Cummins</span>
+    <span class="m-logo">Berkadia</span>
+    <span class="m-logo">Thermax</span>
+    <span class="m-logo">SBM Bank</span>
+    <span class="m-logo">Lakmé</span>
+    <!-- duplicate set for seamless loop -->
+    <span class="m-logo" aria-hidden="true">LinkedIn</span>
+    <span class="m-logo" aria-hidden="true">Goldman Sachs</span>
+    <span class="m-logo" aria-hidden="true">Amazon Pay</span>
+    <span class="m-logo" aria-hidden="true">HDFC Sky</span>
+    <span class="m-logo" aria-hidden="true">Godrej Properties</span>
+    <span class="m-logo" aria-hidden="true">Rothschild &amp; Co</span>
+    <span class="m-logo" aria-hidden="true">Standard Chartered</span>
+    <span class="m-logo" aria-hidden="true">Cummins</span>
+    <span class="m-logo" aria-hidden="true">Berkadia</span>
+    <span class="m-logo" aria-hidden="true">Thermax</span>
+    <span class="m-logo" aria-hidden="true">SBM Bank</span>
+    <span class="m-logo" aria-hidden="true">Lakmé</span>
+  </div>
+</div>
 
 <!-- ABOUT -->
 <section class="about" id="about">
@@ -329,27 +372,6 @@
       <div class="cat"><div class="c-num">+ activation</div><h4>Shark Tank India</h4><p>A multi-creator media junket. Produced three podcasts with the Sharks for Ayush Shukla, Sharan Hegde and ThinkSchool, one episode crossing 1.5M+ views.</p></div>
       <div class="cat"><div class="c-num">+ social impact</div><h4>Sexual Health &amp; Wellness</h4><p>Sensitive, audience-first storytelling that normalises hard conversations around sexual health and wellness for young audiences.</p></div>
       <div class="cat"><div class="c-num">+ education</div><h4>Infotainment &amp; Education</h4><p>Making learning shareable and worth following, including work with ThinkSchool.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CLIENTELE -->
-<section class="clients">
-  <div class="wrap reveal">
-    <span class="eyebrow">// clientele</span>
-    <div class="logo-wall">
-      <div class="logo"><span>LinkedIn</span></div>
-      <div class="logo"><span>Goldman Sachs</span></div>
-      <div class="logo"><span>Amazon Pay</span></div>
-      <div class="logo"><span>HDFC Sky</span></div>
-      <div class="logo"><span>Godrej Properties</span></div>
-      <div class="logo"><span>Rothschild &amp; Co</span></div>
-      <div class="logo"><span>Standard Chartered</span></div>
-      <div class="logo"><span>Cummins</span></div>
-      <div class="logo"><span>Berkadia</span></div>
-      <div class="logo"><span>Thermax</span></div>
-      <div class="logo"><span>SBM Bank</span></div>
-      <div class="logo"><span>Lakmé</span></div>
     </div>
   </div>
 </section>
